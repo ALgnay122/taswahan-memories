@@ -37,8 +37,12 @@ jobs:
       - name: Add Android
         run: npx cap add android
 
-      - name: Sync Android
-        run: npx cap sync android
+            - name: Ensure plugin registry
+        run: |
+          mkdir -p android/app/src/main/assets
+          if [ ! -f android/app/src/main/assets/capacitor.plugins.json ]; then
+            echo '[]' > android/app/src/main/assets/capacitor.plugins.json
+          fi
 
       - name: Build APK
         run: cd android && ./gradlew assembleDebug
