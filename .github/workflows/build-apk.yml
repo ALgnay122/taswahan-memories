@@ -36,8 +36,10 @@ jobs:
 
       - name: Add Android
         run: npx cap add android
-      - name: Prepare Android assets
-        run: mkdir -p android/app/src/main/assets
+       - name: Prepare Android assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          touch android/app/src/main/assets/capacitor.plugins.json
 
       - name: Sync Android
         run: npx cap sync android
