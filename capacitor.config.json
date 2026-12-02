@@ -1,0 +1,8 @@
+{
+  "appId": "com.taswahan.memories",
+  "appName": "ذكريات تسواهن",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
