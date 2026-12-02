@@ -176,5 +176,11 @@ setTimeout(()=>document.getElementById("splash").classList.add("done"),1250);
 document.getElementById("today-date").textContent=new Intl.DateTimeFormat("ar",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 init();
 </script>
- </body>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+                          </script> </body>
 </html>
